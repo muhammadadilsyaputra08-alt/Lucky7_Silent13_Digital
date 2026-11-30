@@ -4,7 +4,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': 390, 'height': 844}); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: m.type == 'error' and errs.append(m.text))
-        await pg.add_init_script('window.L7_FAST=1'); await pg.goto('file:///home/claude/proj/web/index.html'); await pg.screenshot(path='/tmp/s_menu.png')
+        await pg.add_init_script("window.L7_FAST=1;localStorage.setItem('l7_tour','1')"); await pg.goto('file://'+__import__('os').path.abspath(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','web','index.html'))+''); await pg.screenshot(path='/tmp/s_menu.png')
         await pg.click('#np button[data-n="4"]'); await pg.click('#go'); await pg.wait_for_timeout(500)
         # mainkan otomatis sebagai manusia: loop sampai selesai
         for step in range(3000):

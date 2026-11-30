@@ -21,3 +21,9 @@ rasio menang 1,22 / 1,40 / 1,61 untuk 3 / 4 / 6 pemain. Level: Mudah (acak), Nor
 
 ## Build Android
 Buka folder `android/` di Android Studio, sinkronkan Gradle, Run. Atau push ke GitHub: workflow `.github/workflows/android.yml` menguji engine lalu membangun APK debug (unduh dari tab Actions > Artifacts).
+
+## Panduan realtime & layar (update UI)
+- **Panel Panduan** di bawah papan: menjelaskan langkah giliran saat ini (1 Investigasi, 2 Action, 3 Deduksi), tracker **Rumus** (kartu mana ✔/✘ untuk d1 + d2 + M = target), dan narasi tiap aksi bot. Mode: **Pemula** (saran minta kartu, tombol/kartu berdenyut, Person non-Alibi diredupkan), **Dasar** (penjelasan saja), **Mati**. Tombol di panel / menu mengganti mode (tersimpan).
+- **Cara Main**: tur 6 slide (otomatis sekali pada game pertama; tombol `?` atau menu untuk membuka lagi).
+- **Pas layar**: layout satu layar tanpa scroll halaman (`dvh`, safe-area), portrait & landscape; ukuran kartu Person dihitung otomatis agar seluruh papan muat (`fit()` di `ui.js`). Android tidak lagi dikunci portrait.
+- Bangun ulang versi 1-file: `python3 build_demo.py` (menghasilkan `Lucky7_Silent13_Demo.html`).
