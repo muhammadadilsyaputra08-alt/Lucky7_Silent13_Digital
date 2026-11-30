@@ -1,0 +1,12 @@
+{'gen': 0, 'best_ratio': 1.0116469604438096, 'best_win': 0.27, 'mean_elite': 0.9902604112957081, 'games': 4800} 24
+{'gen': 1, 'best_ratio': 1.093406144447407, 'best_win': 0.305, 'mean_elite': 1.037769918795456, 'games': 9600} 49
+{'gen': 2, 'best_ratio': 1.0918756615508336, 'best_win': 0.295, 'mean_elite': 1.051343050977159, 'games': 14400} 75
+{'gen': 3, 'best_ratio': 1.10255437398481, 'best_win': 0.315, 'mean_elite': 1.080539572077316, 'games': 19200} 100
+{'gen': 4, 'best_ratio': 1.0837874851513882, 'best_win': 0.285, 'mean_elite': 1.074142595867444, 'games': 24000} 124
+{'gen': 5, 'best_ratio': 1.1164360297382652, 'best_win': 0.31, 'mean_elite': 1.07487443977413, 'games': 28800} 150
+{'gen': 6, 'best_ratio': 1.1131031768742259, 'best_win': 0.33, 'mean_elite': 1.0895133130123134, 'games': 33600} 175
+{'gen': 7, 'best_ratio': 1.1137168458683708, 'best_win': 0.32, 'mean_elite': 1.0911074732669346, 'games': 38400} 199
+{'gen': 8, 'best_ratio': 1.1078192665331503, 'best_win': 0.305, 'mean_elite': 1.0823523770792118, 'games': 43200} 224
+{'gen': 9, 'best_ratio': 1.1060022890546402, 'best_win': 0.31, 'mean_elite': 1.0929694146589741, 'games': 48000} 248
+{'gen': 10, 'best_ratio': 1.1050027821304098, 'best_win': 0.29, 'mean_elite': 1.0798724230751522, 'games': 52800} 273
+{'gen': 11, 'best_ratio': 1.0936874731091442, 'best_win': 0.355, 'mean_elite': 1.084017710724858, 'games': 57600} 297

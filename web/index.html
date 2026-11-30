@@ -1,0 +1,23 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Lucky 7 &amp; Silent 13: Detective Chance</title>
+<style>
+@font-face{font-family:Gloock;src:url(fonts/Gloock-Regular.ttf)}@font-face{font-family:Crimson;src:url(fonts/CrimsonPro-Regular.ttf)}@font-face{font-family:Crimson;font-weight:700;src:url(fonts/CrimsonPro-Bold.ttf)}
+:root{--bk:#090909;--ch:#242323;--cr:#E8DFCD;--pa:#B8A58A;--se:#776A5A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:var(--bk);color:var(--cr);font:16px/1.3 Crimson,Georgia,serif;overscroll-behavior:none}
+body{background:url(img/table.png) center/cover;image-rendering:pixelated;min-height:100vh;padding:env(safe-area-inset-top) 6px env(safe-area-inset-bottom)}
+#app{max-width:520px;margin:auto}h1,h2{font-family:Gloock,serif;font-weight:400;margin:.2em 0}
+button{font:inherit;color:var(--cr);background:var(--ch);border:1px solid var(--se);border-radius:8px;padding:8px 12px;margin:3px}button.on{background:var(--cr);color:var(--bk)}button.big{background:var(--pa);color:var(--bk);font-weight:700;padding:11px 16px}button.ghost{background:none}
+.menu{text-align:center;padding:20px 8px}.logo{width:150px;border:2px solid var(--se);border-radius:10px;box-shadow:0 0 30px #000}.sub{color:var(--pa);letter-spacing:.3em;text-transform:uppercase;font-size:13px}.lbl{margin-top:16px;color:var(--pa)}.row{display:flex;justify-content:center;flex-wrap:wrap}
+.rowsc{display:flex;justify-content:space-between;border-bottom:1px solid var(--se);padding:6px 4px;text-align:left}
+.top{display:flex;justify-content:space-between;align-items:center;padding:4px 2px;font-family:Gloock}.top span{font:15px Crimson}
+.seats{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}.seat{width:19%;min-width:64px;background:#000a;border:1px solid var(--se);border-radius:8px;padding:3px;text-align:center;font-size:12px}.seat.turn{border-color:var(--cr);box-shadow:0 0 8px var(--cr)}.seat.pick{outline:2px dashed var(--cr)}
+.av{width:48px;height:48px;margin:auto;background:url(img/avatars.png);background-size:288px 48px;image-rendering:pixelated}.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sc{color:var(--pa)}
+.table{margin:6px 0;padding:6px;background:#0007;border:1px solid var(--se);border-radius:50%/12%}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:0 11%}.pc{position:relative}.pc img{width:100%;border-radius:4px;display:block}.pc i{position:absolute;right:3px;bottom:2px;background:#000c;color:var(--cr);font:700 11px Crimson;padding:0 4px;border-radius:4px}.pc.pick img{outline:2px solid var(--cr);animation:pu 1s infinite alternate}@keyframes pu{to{outline-color:var(--se)}}
+.decks{display:flex;justify-content:center;gap:14px;margin-top:6px}.dk{text-align:center;font-size:12px;color:var(--pa)}.dk img{width:34px;display:block;margin:auto;border-radius:3px;box-shadow:2px 2px 0 var(--se)}
+#msg{min-height:58px;background:#000a;border-left:3px solid var(--pa);padding:3px 8px;font-size:14px}.m1{opacity:.65}.m2{opacity:.4}
+.me{background:#000b;border:1px solid var(--se);border-radius:10px;padding:6px;margin:6px 0}.case{display:flex;gap:8px;font-size:14px}.case img{width:64px;border-radius:4px;align-self:flex-start}.tag{background:var(--cr);color:var(--bk);padding:0 5px;border-radius:4px;font-size:11px;font-weight:700}
+.hand{display:flex;gap:4px;margin:6px 0;overflow-x:auto}.pr{width:15.5%;max-width:70px;border-radius:4px;flex:none}.pr.ok{outline:2px solid var(--cr)}.pr.pick{outline:2px dashed var(--cr)}.pr.act{margin-left:auto;outline:1px solid var(--pa)}
+.lb{color:var(--pa);font-weight:700}.mut{color:var(--pa);font-size:14px}#ctl{display:flex;flex-wrap:wrap;align-items:center}#ctl .lb,#ctl .mut{flex-basis:100%}
+.modal{position:fixed;inset:0;background:#000d;display:flex;align-items:center;justify-content:center;z-index:9;padding:16px}.box{background:var(--ch);border:1px solid var(--pa);border-radius:12px;padding:14px;max-width:460px;max-height:90vh;overflow:auto}.zoom{max-height:90vh;max-width:92vw;border-radius:8px}
+</style></head><body><div id="app"></div>
+<script src="data.js"></script><script src="engine.js"></script><script src="weights.js"></script><script src="ui.js"></script></body></html>

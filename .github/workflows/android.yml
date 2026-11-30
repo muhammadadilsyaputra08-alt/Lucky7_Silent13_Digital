@@ -1,0 +1,59 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-game:
+    name: Uji mesin game (JS + simulator Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Uji engine JS (bot terlatih, 600 game x 3 konfigurasi)
+        run: node train/jsparity.js train/weights.json
+      - name: Uji simulator Python (smoke test)
+        working-directory: train
+        run: |
+          python - <<'PY'
+          import sys, json
+          sys.path.insert(0, '/tmp')
+          from sim import Game, valid_persons, CASES
+          from pol import Bot
+          assert all(len(valid_persons(c)) == 1 for c in CASES), "Case ambigu"
+          W = json.load(open('weights.json'))['W']
+          cfg = dict(handmax=6, case_reshuffle=True, superstition_block_ask=True)
+          for n in (2, 4, 6):
+              g = Game(n, 1, cfg, [Bot(W, seed=j) for j in range(n)]).play()
+              assert max(g.score) >= 100 and max(len(h) for h in g.hand) <= 6
+          print("OK")
+          PY
+
+  build-apk:
+    name: Build APK
+    needs: test-game
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Sinkronkan sumber game (web/) ke assets Android
+        run: |
+          mkdir -p android/app/src/main/assets
+          rsync -a --exclude icon.png web/ android/app/src/main/assets/
+      - name: Build debug APK
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lucky7-Silent13-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
