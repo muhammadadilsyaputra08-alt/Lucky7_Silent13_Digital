@@ -1,6 +1,6 @@
 """Simulator Lucky 7 & Silent 13. Aturan PRD + flag perbaikan (R*) agar bisa A/B test."""
 import random, sys
-sys.path.insert(0, '/home/claude/pack/source')
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import PERSONS, CASES
 
 ZONE = {p['no']: p['zone'] for p in PERSONS}
